@@ -1,0 +1,10 @@
+# Yashraj Sakunde
+
+> Portfolio covering AI/ML engineering, financial software, research, and product engineering.
+
+## Portfolio
+
+- [Profile and experience](https://yashraj88888.github.io/)
+- [Engineering projects and GitHub links](https://yashraj88888.github.io/projects/)
+- [Education and certifications](https://yashraj88888.github.io/#education)
+- [Research Square preprint](https://doi.org/10.21203/rs.3.rs-8472732/v1)
