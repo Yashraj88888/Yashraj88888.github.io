@@ -1,5 +1,6 @@
 import { ArrowUpRight, FlaskConical, Github, Linkedin, Mail } from 'lucide-react'
 import { portfolio } from '../data/portfolioData'
+import { firstNameOutline, lastNameOutline } from '../data/signature'
 import { PostcardForm } from './PostcardForm'
 import { RoughBox } from './RoughBox'
 import { SectionHeading } from './SectionHeading'
@@ -15,8 +16,12 @@ export function PostcardContact() {
           <div className="postcard-letter">
             <p className="postcard-greeting handwriting">Hello,</p>
             <p>{portfolio.signOff}</p>
-            <p className="signature">
-              <img src="images/signature.webp" width="408" height="154" loading="lazy" decoding="async" alt="Yashraj Sakunde’s handwritten signature" />
+            <p className="signature" aria-label="Yashraj Sakunde">
+              <svg viewBox="-7 -6 1214 360" aria-hidden="true">
+                <path d={firstNameOutline} fill="#314869" stroke="#263852" strokeWidth="1.4" />
+                <path d={lastNameOutline} fill="#653e43" stroke="#59353c" strokeWidth="1.4" />
+                <path d="M123 326c206-15 379-11 628-16m110-2c75-3 152-6 230-14" fill="none" stroke="#a04739" strokeWidth="3.2" strokeLinecap="round" opacity=".55" />
+              </svg>
             </p>
             <address>
               <a className="text-link" href={'mailto:' + portfolio.email}><Mail size={17} aria-hidden="true" />{portfolio.email}</a>

@@ -603,8 +603,8 @@ main { min-width: 0; position: relative; isolation: isolate; }
 .postcard-letter { padding-right: clamp(20px, 4vw, 54px); }
 .postcard-greeting { font-size: 2.65rem; }
 .postcard-letter > p:not(.handwriting) { max-width: 32ch; margin-top: 7px; line-height: 1.48; font-size: 1rem; color: var(--muted-ink); }
-.signature { width: max-content; transform: rotate(-5deg); margin-top: 9px; color: var(--rust); }
-.signature img { width: 115px; height: 39px; object-fit: contain; }
+.signature { width: max-content; transform: rotate(-4deg); margin-top: 11px; color: var(--rust); }
+.signature svg { display: block; width: 148px; height: auto; overflow: visible; }
 .postcard-letter address { font-style: normal; display: grid; gap: 8px; margin-top: 19px; font-size: .99rem; }
 .postcard-letter address .text-link { gap: 8px; overflow-wrap: anywhere; }
 .postcard-letter address svg { color: var(--rust); }
