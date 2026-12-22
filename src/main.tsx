@@ -3,10 +3,6 @@ import '@fontsource/kalam/latin-400.css'
 import '@fontsource/kalam/latin-700.css'
 import '@fontsource/caveat/latin-700.css'
 import './styles.css'
-import { FolioNav } from './components/FolioNav'
-import { PostcardForm } from './components/PostcardForm'
-import { ScrollPencilPath } from './components/ScrollPencilPath'
-import { attachVentureWave } from './components/ventureWave'
 
 function hydrateFeaturedProjects(root: HTMLElement) {
   const grid = root.querySelector('.project-grid')
@@ -53,16 +49,55 @@ function hydrateFeaturedProjects(root: HTMLElement) {
   if (window.location.hash.startsWith('#project-')) void load()
 }
 
+function observeOnce(target: Element | null, rootMargin: string, callback: () => void) {
+  if (!target) return
+  let done = false
+  const run = () => {
+    if (done) return
+    done = true
+    observer.disconnect()
+    callback()
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) run()
+  }, { rootMargin })
+  observer.observe(target)
+}
+
+function scheduleAfterPaint(task: () => void) {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(task, { timeout: 250 })
+  } else {
+    setTimeout(task, 0)
+  }
+}
+
 const root = document.getElementById('root')!
 if (root.hasChildNodes()) {
-  hydrateRoot(document.getElementById('folio-hydration')!, <FolioNav />)
-  hydrateRoot(document.getElementById('pencil-hydration')!, <ScrollPencilPath />)
+  scheduleAfterPaint(async () => {
+    const [{ FolioNav }, { ScrollPencilPath }] = await Promise.all([
+      import('./components/FolioNav'),
+      import('./components/ScrollPencilPath'),
+    ])
+    hydrateRoot(document.getElementById('folio-hydration')!, <FolioNav />)
+    hydrateRoot(document.getElementById('pencil-hydration')!, <ScrollPencilPath />)
+  })
+
   const postcard = document.getElementById('postcard-hydration')!
-  const recipient = postcard.querySelector('form')!.getAttribute('action')!.slice('mailto:'.length)
-  hydrateRoot(postcard, <PostcardForm recipient={recipient} />)
-  hydrateFeaturedProjects(document.getElementById('projects-hydration')!)
+  observeOnce(postcard.parentElement, '700px 0px', () => {
+    void import('./components/PostcardForm').then(({ PostcardForm }) => {
+      const recipient = postcard.querySelector('form')!.getAttribute('action')!.slice('mailto:'.length)
+      hydrateRoot(postcard, <PostcardForm recipient={recipient} />)
+    })
+  })
+
   const ventureTrack = document.querySelector<HTMLElement>('.venture-track')
-  if (ventureTrack) attachVentureWave(ventureTrack)
+  observeOnce(ventureTrack, '500px 0px', () => {
+    if (!ventureTrack) return
+    void import('./components/ventureWave').then(({ attachVentureWave }) => attachVentureWave(ventureTrack))
+  })
+
+  hydrateFeaturedProjects(document.getElementById('projects-hydration')!)
 } else {
   void import('./App').then(({ default: App }) => createRoot(root).render(<App />))
 }

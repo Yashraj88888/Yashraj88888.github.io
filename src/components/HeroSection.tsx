@@ -94,7 +94,7 @@ export function HeroSection() {
             <img
               className="portrait-image"
               src={portfolio.portrait}
-              srcSet={portfolio.mobilePortrait + ' 480w, ' + portfolio.portrait + ' 900w'}
+              srcSet={portfolio.mobilePortrait + ' 480w, images/portrait-640.webp 640w, ' + portfolio.portrait + ' 900w'}
               sizes="(max-width: 767px) 82vw, (max-width: 1280px) 44vw, 588px"
               alt="Colored-pencil portrait of Yashraj Sakunde holding a pencil"
               width="900"
