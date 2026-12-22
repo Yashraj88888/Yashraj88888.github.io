@@ -263,7 +263,7 @@ main { min-width: 0; position: relative; isolation: isolate; }
   position: relative;
   z-index: 2;
   padding-top: clamp(14px, 2.7vw, 38px);
-  padding-left: clamp(5px, 1.25vw, 18px);
+  padding-left: clamp(20px, 3.2vw, 52px);
 }
 .hero-tagline { max-width: 39ch; font: 650 clamp(1.46rem, 2.25vw, 2.05rem)/1.11 var(--font-display); text-wrap: balance; }
 .hero-intro { max-width: 73ch; margin-top: 11px; color: var(--muted-ink); font-size: 1.03rem; line-height: 1.43; }
