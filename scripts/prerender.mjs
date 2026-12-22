@@ -34,24 +34,23 @@ try {
   const loaderMarkup = `
     <div id="page-loader" aria-hidden="true">
       <style>
-        #page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;pointer-events:none;opacity:0;animation:ldrShow .16s .09s ease forwards;transition:opacity .26s ease}
-        #page-loader.is-done{opacity:0!important;animation:none}
+        #page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;pointer-events:none;opacity:1;transition:opacity .28s ease}
+        #page-loader.is-done{opacity:0!important}
         #page-loader svg{width:min(250px,62vw);height:auto;overflow:visible}
-        #page-loader .ldr-first{animation:ldrWriteFirst 2.3s ease-in-out infinite}
-        #page-loader .ldr-last{animation:ldrWriteLast 2.3s ease-in-out infinite}
-        @keyframes ldrShow{to{opacity:1}}
+        #page-loader .ldr-first{animation:ldrWriteFirst 1.6s ease-in-out infinite}
+        #page-loader .ldr-last{animation:ldrWriteLast 1.6s ease-in-out infinite}
         @keyframes ldrWriteFirst{
           0%{clip-path:inset(0 100% 0 0);opacity:.18}
           34%{clip-path:inset(0 0 0 0);opacity:1}
-          62%{clip-path:inset(0 0 0 0);opacity:1}
-          86%{clip-path:inset(0 0 0 0);opacity:0}
+          68%{clip-path:inset(0 0 0 0);opacity:1}
+          92%{clip-path:inset(0 0 0 0);opacity:0}
           100%{clip-path:inset(0 100% 0 0);opacity:0}
         }
         @keyframes ldrWriteLast{
-          0%,18%{clip-path:inset(0 100% 0 0);opacity:0}
-          54%{clip-path:inset(0 0 0 0);opacity:1}
-          68%{clip-path:inset(0 0 0 0);opacity:1}
-          92%{clip-path:inset(0 0 0 0);opacity:0}
+          0%,16%{clip-path:inset(0 100% 0 0);opacity:0}
+          52%{clip-path:inset(0 0 0 0);opacity:1}
+          72%{clip-path:inset(0 0 0 0);opacity:1}
+          94%{clip-path:inset(0 0 0 0);opacity:0}
           100%{clip-path:inset(0 100% 0 0);opacity:0}
         }
         @media (prefers-reduced-motion:reduce){#page-loader{display:none}}
@@ -76,14 +75,14 @@ try {
           if(closed)return;
           closed=true;
           el.classList.add('is-done');
-          setTimeout(function(){el.remove()},280);
+          setTimeout(function(){el.remove()},300);
         }
+        var minHold=new Promise(function(r){setTimeout(r,1000);});
         var img=document.querySelector('.portrait-image');
         var imgDone=!img||img.complete?Promise.resolve():new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});});
         var fontsDone=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
-        Promise.all([imgDone,fontsDone]).then(hide);
-        window.addEventListener('load',hide,{once:true});
-        setTimeout(hide,2200);
+        Promise.all([minHold,imgDone,fontsDone]).then(hide);
+        setTimeout(hide,2800);
       })();
     </script>`
 

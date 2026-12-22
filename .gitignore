@@ -28,6 +28,8 @@ Thumbs.db
 *.pem
 *.key
 
-# Original media and the duplicate résumé kept locally
+# Original media, local notes, and the duplicate résumé kept locally
 /Images/
 /YashrajSakunde_Resume.pdf
+/howtosmooth.md
+/production-audit.md
