@@ -21,10 +21,10 @@ export default function App() {
         <div className="folio-pages">
           <ExperienceSection />
           <ResearchSection />
+          <SkillsSection />
           <ProjectsSection />
           <PublicationsSection />
           <AchievementsSection />
-          <SkillsSection />
           <JourneySection />
           <ExtracurricularsSection />
           <EducationSection />
